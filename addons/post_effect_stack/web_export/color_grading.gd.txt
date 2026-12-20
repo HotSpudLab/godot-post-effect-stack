@@ -1,0 +1,9 @@
+@tool
+class_name ColorGradingEffect
+extends PostEffect
+
+@export var lut_r: Texture2D
+@export var lut_g: Texture2D
+@export var lut_b: Texture2D
+@export var intensity: float = 1.0
+

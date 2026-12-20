@@ -2,13 +2,13 @@
 
 Formerly "Post Effect Resource".
 
-For Godot 4.7. Stack multiple post-processing effects by arranging them in a `.tres` array — applied in order, with no manual intermediate buffer management. Uses `CompositorEffect` on Forward+, and a `CanvasLayer` path on Mobile/Compatibility, from the same effect definitions. See [What it can't do](#what-it-cant-do) for the Mobile and MSAA constraints before choosing a path.
+For Godot 4.7 and 4.8. Stack multiple post-processing effects by arranging them in a `.tres` array — applied in order, with no manual intermediate buffer management. Uses `CompositorEffect` on Forward+, and a `CanvasLayer` path on Mobile/Compatibility, from the same effect definitions. See [What it can't do](#what-it-cant-do) for the Mobile and MSAA constraints before choosing a path.
 
 This addon is a post-processing foundation for shaping the rendered image. Its runtime safely stacks effects in order (`EffectStackResource` / `EffectStackRunner`). The bundled effects include the `BasicAdjust` Core Utility and general/example effects for building looks. It is not a PBR, physical-camera, or advanced colour-grading tool.
 
-- Supported versions: verified on Godot 4.7 / 4.7.1 (4.8-dev tracked). Patch releases within a verified minor (4.7.x) are treated as supported on API-compatibility grounds; a new minor is verified before it is declared supported
+- Supported versions: Godot 4.7 through 4.7.2 and Godot 4.8. Core 0.2.4 was independently validated on 4.7.2 and 4.8; prior 4.7 / 4.7.1 support is retained. Other versions are not verified by this release
 - License: MIT
-- `CompositorEffect` is documented as Experimental, but its public API hasn't had a single breaking change since its introduction in 2023-08 (as of 2026-08)
+- `CompositorEffect` is documented as Experimental. Its introduction predates this release; future API compatibility is not guaranteed
 
 ---
 
@@ -52,6 +52,11 @@ Note this isn't a "plugin-only" layout — it's a framework structure that separ
 
 ---
 
+## What's new in 0.2.4
+
+- Fix depth-dependent Forward+ effects with MSAA in Godot 4.8 by requesting resolved depth before the callback. The existing callback-stage and MSAA edge limitations still apply. Requesting resolved depth can add GPU work when MSAA is enabled.
+- Support Godot 4.8 standard Web exports through the existing Compatibility/Canvas path (see below).
+
 ## What's new in 0.2.3
 
 This revision adds direct Inspector navigation from WorldEnvironment and Camera3D
@@ -61,6 +66,32 @@ numeric controls retain native Undo/Redo, read-only state, range hints and the
 configured default float precision. BasicAdjust's compute path preserves the input
 bytes at neutral settings, including HDR and alpha. Resource paths, saved property
 names, callback stages and binding order are unchanged.
+
+## Godot 4.8 Web export
+
+For standard Godot 4.8 Web templates, enable **Post Effect Stack** when
+exporting a project that uses stack Resources. Compute shaders are unavailable
+in this Web environment. The export plugin substitutes data-only scripts at
+their original resource paths and removes compute shader references from
+exported copies of Resources. Use the Compatibility/Canvas rendering path.
+The editor plugin is required at export time; the exported game does not
+require it at runtime. Godot 4.7.x and desktop exports keep their existing
+scripts and Resource references.
+
+Existing source project Resources remain unchanged. Recipes saved in the
+exported 4.8 Web game can be reloaded there; they do not retain compute shader
+references for use in a desktop project. Moving such a newly saved Recipe to
+a desktop compute project is outside the supported workflow. Custom effects
+with their own static RenderingDevice dependencies require corresponding Web
+replacements.
+
+Kit editor plugins can register their own Web replacements using
+`addons/post_effect_stack/web_export/exporter.gd`. Instantiate it with a
+dictionary from original `res://...` script paths to data-only script files,
+`false` (Core owns Resource customization), and a unique exporter ID.
+Add the registered exporter in the Kit plugin's `_enter_tree()` and remove it
+and call `unregister()` in `_exit_tree()`. For Web exports, those Kit plugins
+must also be enabled.
 
 ## Quick start
 
@@ -306,11 +337,11 @@ Visual Style Kits are complete, adjustable looks built on Post Effect Stack.
 Each Kit includes its own effects, an editable sample scene, ready-to-use
 Recipes and a tested copy of Core.
 
-- **[Folk Print](https://hot-spud-lab.itch.io/folk-print)** — a folk-illustration
-  look with a small colour palette, painted edges and decorative patterns.
-  For Forward+ on PC. Available on itch.io.
+- **[Folk Print](https://hot-spud-lab.itch.io/folk-print)** — a folk-illustration look with a small colour palette, painted edges and decorative patterns.
+- **[Panel Pop](https://hot-spud-lab.itch.io/panel-pop)** — a printed-comic look with bold colour areas, outlines and halftone dots.
+- **[Midnight Etching](https://hot-spud-lab.itch.io/midnight-etching)** — a monochrome night-scene look with etched lines and cross-hatching.
 
-Core works on its own; Kits are optional.
+See each Kit's page for its supported configurations. Core works on its own; Kits are optional.
 
 ---
 

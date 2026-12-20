@@ -1,0 +1,11 @@
+@tool
+class_name BloomEffect
+extends PostEffect
+
+@export var threshold: float = 1.0
+@export var intensity: float = 0.8
+@export var blur_radius: float = 1.0
+@export var blur_passes: int = 3
+
+func _init() -> void:
+    _is_multi_pass = true

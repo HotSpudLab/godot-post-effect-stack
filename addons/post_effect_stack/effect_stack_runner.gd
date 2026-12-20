@@ -12,6 +12,8 @@ var dispatch: PostEffectDispatch
 func _init() -> void:
 	rd = RenderingServer.get_rendering_device()
 	effect_callback_type = CompositorEffect.EFFECT_CALLBACK_TYPE_POST_TRANSPARENT
+	# Request MSAA depth before drawing, including custom effects that read it directly.
+	access_resolved_depth = true
 	dispatch = PostEffectDispatch.new(rd)
 
 func _notification(what: int) -> void:
