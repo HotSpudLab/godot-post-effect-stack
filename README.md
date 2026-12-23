@@ -337,7 +337,7 @@ Visual Style Kits are complete, adjustable looks built on Post Effect Stack.
 Each Kit includes its own effects, an editable sample scene, ready-to-use
 Recipes and a tested copy of Core.
 
-- **[Folk Print](https://hot-spud-lab.itch.io/folk-print)** — a folk-illustration look with a small colour palette, painted edges and decorative patterns.
+- **[Folk Print](https://hot-spud-lab.itch.io/folk-print)** — a folk-illustration look with a shared colour palette, paper grain and printed marks.
 - **[Panel Pop](https://hot-spud-lab.itch.io/panel-pop)** — a printed-comic look with bold colour areas, outlines and halftone dots.
 - **[Midnight Etching](https://hot-spud-lab.itch.io/midnight-etching)** — a monochrome night-scene look with etched lines and cross-hatching.
 
