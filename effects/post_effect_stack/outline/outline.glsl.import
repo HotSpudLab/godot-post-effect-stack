@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://cqes6w2ynios"
+path="res://.godot/imported/outline.glsl-5bd61618af1966f277ac3ae7e34f6368.res"
+
+[deps]
+
+source_file="res://effects/post_effect_stack/outline/outline.glsl"
+dest_files=["res://.godot/imported/outline.glsl-5bd61618af1966f277ac3ae7e34f6368.res"]
+
+[params]
+

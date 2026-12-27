@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://856ytswogorr"
+path="res://.godot/imported/scanline.glsl-929821ea8a3c523c039177d7d5f39e00.res"
+
+[deps]
+
+source_file="res://effects/post_effect_stack/scanline/scanline.glsl"
+dest_files=["res://.godot/imported/scanline.glsl-929821ea8a3c523c039177d7d5f39e00.res"]
+
+[params]
+

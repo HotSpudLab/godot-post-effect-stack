@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://cborhyuf8k6qy"
+path="res://.godot/imported/chromatic_aberration.glsl-530eb77e3cadc91cbb0d3f7d6ea7eef7.res"
+
+[deps]
+
+source_file="res://effects/post_effect_stack/chromatic_aberration/chromatic_aberration.glsl"
+dest_files=["res://.godot/imported/chromatic_aberration.glsl-530eb77e3cadc91cbb0d3f7d6ea7eef7.res"]
+
+[params]
+

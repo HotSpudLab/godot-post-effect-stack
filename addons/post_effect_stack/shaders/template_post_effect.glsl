@@ -8,11 +8,11 @@ layout(set = 0, binding = 0, rgba8) uniform image2D color_image;
 // Snapshot of the colour buffer (uncomment when needs_source_snapshot = true).
 // Required if you read any pixel other than the one you write: reading
 // color_image at an offset races the workgroups writing it. Sampled, so
-// fractional offsets are interpolated — see effects/chromatic_aberration/.
+// fractional offsets are interpolated — see effects/post_effect_stack/chromatic_aberration/.
 // layout(set = 0, binding = 1) uniform sampler2D source_image;
 
 // Depth buffer (uncomment when needs_depth = true)
-// Sampled via sampler2D, not a storage image — see effects/outline/outline.glsl
+// Sampled via sampler2D, not a storage image — see effects/post_effect_stack/outline/outline.glsl
 // Binding 1 normally, but 2 when needs_source_snapshot = true takes slot 1.
 // layout(set = 0, binding = 1) uniform sampler2D depth_image;
 

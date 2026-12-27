@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dp7eghl0oarjy"
+path="res://.godot/imported/bloom_blur.glsl-2d50d1739ce035fa6ee965bc43be4f5d.res"
+
+[deps]
+
+source_file="res://effects/post_effect_stack/bloom/bloom_blur.glsl"
+dest_files=["res://.godot/imported/bloom_blur.glsl-2d50d1739ce035fa6ee965bc43be4f5d.res"]
+
+[params]
+

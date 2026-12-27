@@ -7,8 +7,8 @@ const WEB_SCRIPTS := [
 	"res://addons/post_effect_stack/post_effect_runner.gd",
 	"res://addons/post_effect_stack/effect_stack_runner.gd",
 	"res://addons/post_effect_stack/effect_dispatch.gd",
-	"res://effects/bloom/bloom.gd",
-	"res://effects/color_grading/color_grading.gd",
+	"res://effects/post_effect_stack/bloom/bloom.gd",
+	"res://effects/post_effect_stack/color_grading/color_grading.gd",
 ]
 
 var _inspector: EditorInspectorPlugin

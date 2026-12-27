@@ -2,11 +2,13 @@
 
 Formerly "Post Effect Resource".
 
+**Upgrading from 0.2.x? Do not install over the old files.** Bundled effects, scenes and demos have moved. [Prepare a copy of your project](#migrating-from-an-older-version) while the old version still works, especially if you edited bundled presets or use binary resources.
+
 For Godot 4.7 and 4.8. Stack multiple post-processing effects by arranging them in a `.tres` array — applied in order, with no manual intermediate buffer management. Uses `CompositorEffect` on Forward+, and a `CanvasLayer` path on Mobile/Compatibility, from the same effect definitions. See [What it can't do](#what-it-cant-do) for the Mobile and MSAA constraints before choosing a path.
 
 This addon is a post-processing foundation for shaping the rendered image. Its runtime safely stacks effects in order (`EffectStackResource` / `EffectStackRunner`). The bundled effects include the `BasicAdjust` Core Utility and general/example effects for building looks. It is not a PBR, physical-camera, or advanced colour-grading tool.
 
-- Supported versions: Godot 4.7 through 4.7.2 and Godot 4.8. Core 0.2.4 was independently validated on 4.7.2 and 4.8; prior 4.7 / 4.7.1 support is retained. Other versions are not verified by this release
+- Supported versions: Godot 4.7 through 4.7.2 and Godot 4.8. The 0.3.0 migration checks cover 4.7.2 and 4.8. Earlier 4.7.x support carries over from 0.2.x.
 - License: MIT
 - `CompositorEffect` is documented as Experimental. Its introduction predates this release; future API compatibility is not guaranteed
 
@@ -41,16 +43,21 @@ which is the recommended path there, has been verified on real Mobile hardware f
 
 ## Folder structure
 
-| Folder | Required | Contents |
-|---|---|---|
-| `addons/post_effect_stack/` | Required | The engine itself (Resource base class, Runner, shader template). Contains zero effects |
-| `effects/` | Required (if using the bundled effects) | Core Utility and general/example effect implementations. Not needed if you only use your own effects |
-| `demo/`, `scenes/` | Optional | Demo scenes for verifying behavior. Not needed to integrate into your project |
-| `LICENSE` | Required when redistributing | Full MIT license text and copyright notice |
+Paths are relative to your Godot project, next to `project.godot`. Use the release ZIP for installation.
 
-Note this isn't a "plugin-only" layout — it's a framework structure that separates `addons/` (the mechanism) from `effects/` (the content).
+| Folder | When to copy it |
+|---|---|
+| `addons/post_effect_stack/` | Always. Includes the engine, plugin, README and MIT license. |
+| `effects/post_effect_stack/` | For the bundled effects, including BasicAdjust. |
+| `demo/post_effect_stack/` and `scenes/post_effect_stack/` | Optional. Copy both with the effects to run all demos. |
+
+Keep your own presets and scenes outside these four folders. When redistributing the add-on, include the MIT license and copyright notice.
 
 ---
+
+## What's new in 0.3.0
+
+The release ZIP keeps its README and license inside the add-on. Each collection now has a `post_effect_stack/` subfolder so it can be installed and removed separately from other assets. The add-on path, class names, saved properties and effect order are unchanged. References to bundled files can require migration.
 
 ## What's new in 0.2.4
 
@@ -95,8 +102,8 @@ must also be enabled.
 
 ## Quick start
 
-1. Copy both `addons/post_effect_stack/` (the engine) and `effects/` (the bundled effect collection) into your project, and enable the plugin
-2. Create a new `EffectStackResource`, and in the Inspector add the effects you want (`.tres`, e.g. `effects/vignette/vignette.tres`) to the `effects` array
+1. For a new installation, copy both `addons/post_effect_stack/` (the engine) and `effects/post_effect_stack/` (the bundled effect collection) into your project, and enable **Post Effect Stack** under Project Settings → Plugins. For an existing project, check the [migration steps](#migrating-from-an-older-version) first.
+2. Create an `EffectStackResource` and add presets such as `effects/post_effect_stack/vignette/vignette.tres` to its `effects` array. **Before editing a bundled preset**, choose **Make Unique** on that effect in its array slot. To share your settings across stacks, save the unique effect outside the installation folders and assign that file to each stack.
 3. Add an `EffectStackRunner` (`CompositorEffect`) to `WorldEnvironment`'s `Compositor`, and assign the resource above to `stack_resource`
 4. Previewed live in the editor's 3D viewport (`@tool` supported)
 
@@ -145,19 +152,19 @@ Stacking `Grayscale` (desaturates) and `ColorGrading` (applies a LUT) in differe
 
 | `[Grayscale, ColorGrading]` | `[ColorGrading, Grayscale]` |
 |---|---|
-| ![Grayscale→ColorGrading](demo/screenshots/03_order_grayscale_then_colorgrading.png) | ![ColorGrading→Grayscale](demo/screenshots/04_order_colorgrading_then_grayscale.png) |
+| ![Grayscale→ColorGrading](demo/post_effect_stack/screenshots/03_order_grayscale_then_colorgrading.png) | ![ColorGrading→Grayscale](demo/post_effect_stack/screenshots/04_order_colorgrading_then_grayscale.png) |
 | ColorGrading applies last, so its LUT tints the already-desaturated image a single hue | Grayscale applies last, so ColorGrading's color is discarded too and the image turns neutral gray |
 
 Order also changes which effect "wins" when one depends on geometry and the other on pixels. `Outline` reads the depth buffer, `Pixelate` reads only color, so stacking them either preserves or destroys the outline depending on order:
 
 | `[Pixelate, Outline]` | `[Outline, Pixelate]` |
 |---|---|
-| ![Pixelate→Outline](demo/screenshots/05_order_pixelate_then_outline.png) | ![Outline→Pixelate](demo/screenshots/06_order_outline_then_pixelate.png) |
+| ![Pixelate→Outline](demo/post_effect_stack/screenshots/05_order_pixelate_then_outline.png) | ![Outline→Pixelate](demo/post_effect_stack/screenshots/06_order_outline_then_pixelate.png) |
 | Outline draws last on top of the already-blocky image, so the line stays crisp and continuous | Outline draws first and Pixelate then blockifies it too, breaking the line into disconnected chunks |
 
 Example 5-effect stack (`Pixelate + ColorGrading + Scanline + Vignette + Grain`):
 
-![5-effect stack](demo/screenshots/02_pattern_retro_crt.webp)
+![5-effect stack](demo/post_effect_stack/screenshots/02_pattern_retro_crt.webp)
 
 ### About `callback_type`
 
@@ -175,7 +182,7 @@ Turning off an effect's `enabled` flag immediately excludes just that effect fro
 
 ## Effect authoring guide
 
-A new effect is made up of the following 3 files (see `effects/vignette/` etc. for real examples).
+A new effect is made up of the following 3 files (see `effects/post_effect_stack/vignette/` etc. for real examples).
 
 1. `<name>.gd` — extends `PostEffect` and builds the parameters passed to the shader in `_build_push_constant()`
 2. `<name>.glsl` — a compute shader written using the `#COMPUTE_CODE` substitution in `addons/post_effect_stack/shaders/template_post_effect.glsl`
@@ -194,7 +201,7 @@ layout(set = 0, binding = 0, rgba8) uniform image2D color_image;
 layout(set = 0, binding = 1) uniform sampler2D source_image;
 ```
 
-Nothing writes to that texture while your dispatch reads it, so displaced reads are safe. It is a sampled texture rather than a storage image, so `texture()` gives you filtered reads at fractional offsets — `imageLoad()` cannot do that. `effects/chromatic_aberration/` is the shipped example.
+Nothing writes to that texture while your dispatch reads it, so displaced reads are safe. It is a sampled texture rather than a storage image, so `texture()` gives you filtered reads at fractional offsets — `imageLoad()` cannot do that. `effects/post_effect_stack/chromatic_aberration/` is the shipped example.
 
 The snapshot costs one full-screen compute dispatch per effect that asks for it (measured at about 60 µs for 960×540 on an RTX 2060-class GPU), so only set the flag when you actually sample outside your own pixel.
 
@@ -234,11 +241,11 @@ The steps above are enough for a shader that reads only its own pixel and does n
 
 **2. Sampling any pixel other than your own needs a snapshot.** Effects run in place on the colour buffer, so reading a neighbour is not safe — see the note in the effect authoring guide above. `needs_source_snapshot = true` covers this: shaders that rely on smooth UV sampling (distortion, blur, shockwave, chromatic aberration) get a snapshot bound as a `sampler2D`, which is filtered, so their `texture()` calls port across as they are. `imageLoad()` on `color_image` remains unfiltered and integer-only.
 
-**3. Extra textures are not just an `@export`.** To bind a texture (LUT, palette, noise) alongside the colour buffer, return a `UNIFORM_TYPE_SAMPLER_WITH_TEXTURE` uniform from `_get_additional_uniforms()`, built from `RenderingServer.texture_get_rd_texture(tex.get_rid())`, and create the sampler yourself with an `RDSamplerState` passed to `RenderingDevice.sampler_create()`. **You own that sampler and must free it** on `NOTIFICATION_PREDELETE`. For the binding number, see the rule in the authoring guide above. `effects/color_grading/color_grading.gd` is the shipped example — it binds three LUT textures at bindings 1–3 with one shared linear sampler.
+**3. Extra textures are not just an `@export`.** To bind a texture (LUT, palette, noise) alongside the colour buffer, return a `UNIFORM_TYPE_SAMPLER_WITH_TEXTURE` uniform from `_get_additional_uniforms()`, built from `RenderingServer.texture_get_rd_texture(tex.get_rid())`, and create the sampler yourself with an `RDSamplerState` passed to `RenderingDevice.sampler_create()`. **You own that sampler and must free it** on `NOTIFICATION_PREDELETE`. For the binding number, see the rule in the authoring guide above. `effects/post_effect_stack/color_grading/color_grading.gd` is the shipped example — it binds three LUT textures at bindings 1–3 with one shared linear sampler.
 
 ### Shaders that need more than a port
 
-- **Anything using `TIME`.** There is no automatic time uniform. Add a `time` field to your push constant and advance it from outside the effect — `effects/grain/` and `demo/grain_demo.gd` show the smallest version of this.
+- **Anything using `TIME`.** There is no automatic time uniform. Add a `time` field to your push constant and advance it from outside the effect — `effects/post_effect_stack/grain/` and `demo/post_effect_stack/grain_demo.gd` show the smallest version of this.
 - **Anything using screen-space derivatives (`dFdx`/`dFdy`)** or built-ins that only exist in `canvas_item`/`spatial` shaders. These have no direct equivalent in the compute path and need rewriting, not porting.
 - **Depth-dependent effects on Mobile/Compatibility.** See the renderer support matrix below.
 
@@ -254,7 +261,7 @@ The steps above are enough for a shader that reads only its own pixel and does n
 | canvas path (fallback) | Supported | Supported | Supported |
 | Editor preview | Supported via `@tool` | Verified case-by-case | canvas path only |
 
-The canvas path has been verified working on real Mobile hardware for 9 effects (Grayscale / Vignette / ChromaticAberration / Scanline / Grain / Pixelate / Dither / Bloom / ColorGrading — see the demo scenes under `scenes/mobile_test/`).
+The canvas path has been verified working on real Mobile hardware for 9 effects (Grayscale / Vignette / ChromaticAberration / Scanline / Grain / Pixelate / Dither / Bloom / ColorGrading — see the demo scenes under `scenes/post_effect_stack/mobile_test/`).
 
 ---
 
@@ -311,18 +318,44 @@ A `CompositorEffect` that takes an `EffectStackResource` and runs the effects, i
 
 ### From 0.2.x
 
-Back up your project and keep your own presets outside the distributed `effects/`,
-`demo/` and `scenes/` folders. Replace `addons/post_effect_stack/` and update the
-bundled `effects/` together. Re-enable the plugin if Godot disabled it during the
-replacement. Existing 0.2.x Resource paths and saved property names are unchanged.
-Reopen your saved stack or scene and check your custom values before continuing.
+**Do not extract 0.3.0 over an existing installation.** Work in a full copy of the project. Keep the original and the ZIP you installed. If you already installed over the old files, restore a clean backup before saving affected resources. You can keep using 0.2.x until you're ready.
+
+**Only installed the add-on itself?** If you have no bundled effects, scenes, demos or Kits, the add-on path is unchanged. Back up any edits, replace only `addons/post_effect_stack/` with Godot closed, then verify the project as described below.
+
+#### Before removing 0.2.x
+
+Compare your installation with the original ZIP. If needed, look for your exact version in [GitHub Releases](https://github.com/HotSpudLab/godot-post-effect-stack/releases) or your Kit downloads. Open the project copy in Godot with the old version installed. Follow the steps that apply to you.
+
+- **Edited a bundled preset in place?** In the stack's `effects` array, choose **Make Unique** on the edited effect. Save that effect as a new file outside the installation folders, for example `res://my_looks/tuned_vignette.tres`. Assign the saved file to every slot that should share those settings. Update any other users of the preset, including scripts. Save your stacks in place, reopen the project and check the file paths and values. A file copy can duplicate the preset's UID. Changing just the path in a stack can silently load the stock values instead.
+- **Using binary resources or scenes (`.res` or `.scn`)?** Check their dependencies in the old project. If a binary stack links directly to `effects/basic_adjust/basic_adjust.tres`, choose **Make Unique** on that effect in its slot. Save the stack at its original path, reopen it and check the values. That preset has no UID. Other path-only references can also break, for example a link to `scenes/mobile_test/grain_canvas_demo.tscn`. For those, save editable `.tres` or `.tscn` copies in Godot and reconnect their users first. Never edit binary files as text.
+- **Using Visual Style Kits?** Get versions of all your Kits that bundle Core 0.3.0 before starting. If you use only the Core bundled with Kits and want to keep that setup, follow the update instructions in the Kit README.
+
+#### With Godot closed
+
+1. **Move the old package files outside the project.** Use the old ZIP as a checklist, including `.uid` and `.import` files. Move edited originals out only after you have saved and verified your independent copies. Stop if you cannot account for edits to samples or scripts, name conflicts or unknown files. Leave your own files and other assets in place. Never move the whole `addons/`, `effects/`, `scenes/` or `demo/` folder. Check ownership before moving a root README or license.
+2. **Install 0.3.0** using the [folder list](#folder-structure). If you also use Kits, install Core and BasicAdjust once, then replace each Kit's own add-on with its matching version **before reopening Godot**. If you already have Core 0.3.0 without BasicAdjust, add `effects/post_effect_stack/basic_adjust/` once from the Kit ZIP.
+3. **Update references in your own files.** Search your `.tres`, `.tscn`, scripts, project settings and export presets for `res://effects/`, `res://scenes/` and `res://demo/`. Check the script and shader paths inside your new presets too. For references to files shipped in the old ZIP, insert `post_effect_stack/` after the top-level folder as shown below. Leave unrelated paths and UID fields alone. Avoid a project-wide replace.
+
+| Old path | New path |
+|---|---|
+| `res://effects/basic_adjust/basic_adjust.tres` | `res://effects/post_effect_stack/basic_adjust/basic_adjust.tres` |
+| `res://effects/vignette/vignette.gd` | `res://effects/post_effect_stack/vignette/vignette.gd` |
+| `res://effects/vignette/vignette.glsl` | `res://effects/post_effect_stack/vignette/vignette.glsl` |
+| `res://demo/stack_demo.tscn` | `res://demo/post_effect_stack/stack_demo.tscn` |
+| `res://scenes/grain_demo.tscn` | `res://scenes/post_effect_stack/grain_demo.tscn` |
+
+#### Verify before saving
+
+Let Godot finish importing and enable the plugins you use. Open your own scenes and stacks. Check for missing dependencies and duplicate UIDs, then compare the assigned files, values, effect order and appearance with the original project. If anything is wrong, stop without saving and return to the backup.
+
+Keep your unique BasicAdjust for custom values. To follow the stock preset again, assign the new `basic_adjust.tres` to the same slot. Save, reopen in a fresh session and test your export.
 
 ### From versions before 0.2.0
 
-`v0.2.0` renamed the addon from "Post Effect Resource" to "Post Effect Stack" and changed paths/class names. There is no compatibility shim — update your project as follows:
+Back up your project and migrate the older add-on to 0.2.x first. Version 0.2.0 renamed "Post Effect Resource" to "Post Effect Stack". Then follow the 0.2.x steps above.
 
-1. Delete the old `addons/post_effect_resource/` directory from your project.
-2. Copy in the new `addons/post_effect_stack/` directory (and update `effects/` if you use the bundled effects).
+1. Move the old `addons/post_effect_resource/` directory outside the project after preserving any edits.
+2. From the 0.2.x release ZIP, copy the `addons/post_effect_stack/` directory (and update `effects/` if you use the bundled effects).
 3. If you wrote a custom effect that extended `PostEffectResource`, change it to extend `PostEffect` instead. The base class was renamed; its members and behavior are unchanged.
 4. Re-enable the plugin in Project Settings > Plugins if it was disabled after the directory swap (Godot may deactivate a plugin whose folder disappeared).
 5. Any `.tres` / `.tscn` files that reference `res://addons/post_effect_resource/...` paths need to be repointed to `res://addons/post_effect_stack/...` (Godot's path remap on file move usually handles this automatically if you move files within the same project; a manual copy-in does not).
@@ -347,6 +380,6 @@ See each Kit's page for its supported configurations. Core works on its own; Kit
 
 ## License
 
-MIT License. See the `LICENSE` file.
+MIT License. See `LICENSE` next to this README.
 
 Some algorithms were referenced from existing implementations for research purposes, but no code was reused from implementations under different license terms (e.g. the Rokojori Public Indie License).

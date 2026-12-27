@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://d0owt15dhloj5"
+path="res://.godot/imported/vignette.glsl-cd8b96ce50786a3d4029a94edb8d22fa.res"
+
+[deps]
+
+source_file="res://effects/post_effect_stack/vignette/vignette.glsl"
+dest_files=["res://.godot/imported/vignette.glsl-cd8b96ce50786a3d4029a94edb8d22fa.res"]
+
+[params]
+

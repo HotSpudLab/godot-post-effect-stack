@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://bj2tu07fg713v"
+path="res://.godot/imported/basic_adjust.glsl-bafccf5bc32873a5767e980747e80ca2.res"
+
+[deps]
+
+source_file="res://effects/post_effect_stack/basic_adjust/basic_adjust.glsl"
+dest_files=["res://.godot/imported/basic_adjust.glsl-bafccf5bc32873a5767e980747e80ca2.res"]
+
+[params]
+
